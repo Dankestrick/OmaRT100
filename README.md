@@ -148,13 +148,38 @@ of the keyboard's 254 bytes the macro takes as you go. recording happens
 inside the window, so shortcuts Hyprland grabs (like SUPER + something)
 can't be recorded.
 
+### macros type lowercase (or @ comes out as 2)
+
+that's Hyprland, not the macro. when the RT100 plays a macro it sends Shift
+from one of its USB devices and the letters from another, and Hyprland keeps
+Shift separate for each device, so the letters show up without it. capitals
+still look right inside the OmaRT100 window, which is the giveaway. there's no
+Hyprland setting for it yet ([hyprwm/Hyprland discussion #9954](https://github.com/hyprwm/Hyprland/discussions/9954)).
+
+the fix is [keyd](https://github.com/rvaiya/keyd), from Arch's own repo. it
+takes just the RT100 and sends everything as one keyboard, so Shift and the
+letters arrive together. it doesn't remap any keys. this is optional and it's
+yours to run, OmaRT100 doesn't install it:
+
+```bash
+omarchy pkg add keyd
+printf '[ids]\n3151:4015\n3151:4011\n\n[main]\n' | sudo tee /etc/keyd/rt100.conf
+sudo systemctl enable --now keyd
+```
+
+`3151:4015` is the RT100 on the cable, `3151:4011` is its 2.4G dongle. your
+other keyboards and mice are left alone. if the keyboard ever stops typing,
+press Backspace + Escape + Enter together (keyd's panic keys). to undo it:
+`sudo systemctl disable --now keyd`, then `sudo rm /etc/keyd/rt100.conf`.
+
 ## Permissions and safety
 
 OmaRT100 runs as a normal Omarchy plugin, with your user's permissions.
 
 - **One root step, at install.** Step 2 copies one udev rule into
   `/etc/udev/rules.d/`. After that, nothing needs root. At runtime, OmaRT100
-  does not use sudo or pkexec. It installs no services.
+  does not use sudo or pkexec. It installs no services. (keyd, under macros,
+  is an optional fix you install yourself; OmaRT100 never runs or needs it.)
 - **What the rule allows.** It matches only the RT100's hidraw nodes (USB
   `3151:4010` and `3151:4015`) and tags them `uaccess`, which gives the user at
   the active local session read and write access, the same way Linux handles
@@ -186,6 +211,7 @@ OmaRT100 runs as a normal Omarchy plugin, with your user's permissions.
 | the whole keyboard went plain white | it got color changes too fast. pick the lights again in the Lights tab. |
 | the picture only half shows | send it again and leave the keyboard alone until it finishes. |
 | a macro key types its old letter | the macro's on another of the keyboard's own profiles. switch back, or save the macro again. |
+| macros type lowercase, or `@` comes out as `2` | Hyprland drops the macro's Shift. see [macros type lowercase](#macros-type-lowercase-or--comes-out-as-2). |
 
 the helper works from a terminal too:
 
