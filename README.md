@@ -82,11 +82,18 @@ that clones into `~/.config/omarchy/plugins/io.github.dankestrick.omart100/`.
 keyboard's settings channel is a `/dev/hidraw` node that only root can open
 until a udev rule allows it. the rule comes with the plugin in
 [`udev/70-omart100.rules`](udev/70-omart100.rules), so you can read it first.
-copy it into place and reload udev:
+copy it into place only if that file isn't already there. if it is, leave
+it and read it before you change anything. then reload the rules and replug
+the cable. a bare `udevadm trigger` pokes every device on the machine, so
+don't:
 
 ```bash
-sudo install -m 0644 ~/.config/omarchy/plugins/io.github.dankestrick.omart100/udev/70-omart100.rules /etc/udev/rules.d/
-sudo udevadm control --reload-rules && sudo udevadm trigger
+if [ -e /etc/udev/rules.d/70-omart100.rules ]; then
+  echo "70-omart100.rules is already there. leaving it."
+else
+  sudo install -m 0644 ~/.config/omarchy/plugins/io.github.dankestrick.omart100/udev/70-omart100.rules /etc/udev/rules.d/
+  sudo udevadm control --reload-rules
+fi
 ```
 
 then unplug the keyboard's cable and plug it back in. this is the only step
@@ -159,25 +166,43 @@ Hyprland setting for it yet ([hyprwm/Hyprland discussion #9954](https://github.c
 the fix is [keyd](https://github.com/rvaiya/keyd), from Arch's own repo. it
 takes just the RT100 and sends everything as one keyboard, so Shift and the
 letters arrive together. it doesn't remap any keys. this is optional and it's
-yours to run, OmaRT100 doesn't install it:
+yours to run, OmaRT100 doesn't install it.
+
+write down the two lines this prints. undo puts keyd back to that. if
+`rt100.conf` is already there, this leaves it alone:
 
 ```bash
 omarchy pkg add keyd
-printf '[ids]\n3151:4015\n3151:4011\n\n[main]\n' | sudo tee /etc/keyd/rt100.conf
-sudo systemctl enable --now keyd
+systemctl is-enabled keyd; systemctl is-active keyd
+if [ -e /etc/keyd/rt100.conf ]; then
+  echo "rt100.conf is already there. not touching it."
+  echo "add 3151:4015 and 3151:4011 under [ids] yourself, then: sudo systemctl reload keyd"
+else
+  printf '[ids]\n3151:4015\n3151:4011\n\n[main]\n' | sudo tee /etc/keyd/rt100.conf
+  if systemctl is-active --quiet keyd; then
+    sudo systemctl reload keyd
+  else
+    sudo systemctl enable --now keyd
+  fi
+fi
 ```
 
 `3151:4015` is the RT100 on the cable, `3151:4011` is its 2.4G dongle. your
 other keyboards and mice are left alone. if the keyboard ever stops typing,
-press Backspace + Escape + Enter together (keyd's panic keys). to undo it:
-`sudo systemctl disable --now keyd`, then `sudo rm /etc/keyd/rt100.conf`.
+press Backspace + Escape + Enter together (keyd's panic keys).
+
+to undo a conf this page created: `sudo rm /etc/keyd/rt100.conf`. if that
+file was already there, leave it and take the ids out by hand. if keyd was
+already running, `sudo systemctl reload keyd` so your other mappings stay.
+if it was off but enabled, `sudo systemctl stop keyd`. if it was off and
+not enabled, `sudo systemctl disable --now keyd`.
 
 ## Permissions and safety
 
 OmaRT100 runs as a normal Omarchy plugin, with your user's permissions.
 
 - **One root step, at install.** Step 2 copies one udev rule into
-  `/etc/udev/rules.d/`. After that, nothing needs root. At runtime, OmaRT100
+  `/etc/udev/rules.d/` when that file isn't already there. After that, nothing needs root. At runtime, OmaRT100
   does not use sudo or pkexec. It installs no services. (keyd, under macros,
   is an optional fix you install yourself; OmaRT100 never runs or needs it.)
 - **What the rule allows.** It matches only the RT100's hidraw nodes (USB
@@ -236,12 +261,11 @@ you can delete. to remove your saved settings, profiles and macro list too:
 rm -rf ~/.local/state/omart100
 ```
 
-removing the udev rule needs root, same as installing it:
-
-```bash
-sudo rm -f /etc/udev/rules.d/70-omart100.rules
-sudo udevadm control --reload-rules && sudo udevadm trigger
-```
+removing the udev rule needs root, same as installing it. only if this
+page created the file: `sudo rm /etc/udev/rules.d/70-omart100.rules`, then
+`sudo udevadm control --reload-rules`, then unplug and replug the cable.
+if the file was already there, leave it. a bare `udevadm trigger` pokes
+every device, so don't.
 
 ## credits
 
