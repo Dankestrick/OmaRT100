@@ -1,6 +1,6 @@
 import QtQuick
 import qs.Commons
-
+import qs.Commons as Commons
 // A full colour picker: a saturation/brightness square and a hue strip.
 // Setting `color` from outside moves the markers; dragging emits `picked`
 // while moving and `committed` on release.
@@ -8,7 +8,7 @@ Item {
   id: root
 
   property color color: "#ff0000"
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
 
   signal picked(string hex)
   signal committed(string hex)

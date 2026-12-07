@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.dankestrick.omart100",
   "name": "OmaRT100",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Dankestrick",
   "license": "MIT",
   "description": "Epomaker RT100 keyboard on Omarchy: CPU load and temperature on its screen, key lights that follow your theme's window border, and pictures or GIFs dropped onto a window (GIPHY links work).",

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "MacroKeys.js" as MacroKeys
 
@@ -14,9 +15,9 @@ RowLayout {
   property var svc: null
   property bool opened: false
   property string layoutPath: ""
-  property color foreground: Color.foreground
-  property color accent: Color.accent
-  property color muted: Color.muted
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
+  property color muted: Commons.Color.muted
   property string fontFamily: Style.font.family
 
   spacing: Style.spacing.xxl
@@ -395,7 +396,7 @@ RowLayout {
         text: "Space used  " + (root.usedBytes - 2) + " / " + (root.maxBytes - 2)
         // Nearly full: the light warning colour. Over: the strong accent.
         color: root.usedBytes > root.maxBytes ? root.accent
-             : root.usedBytes > root.maxBytes * 0.85 ? Color.urgent : root.foreground
+             : root.usedBytes > root.maxBytes * 0.85 ? Commons.Color.urgent : root.foreground
         font.family: root.fontFamily
         font.pixelSize: Style.font.body
         font.bold: root.usedBytes > root.maxBytes * 0.85
@@ -451,7 +452,7 @@ RowLayout {
               width: chipText.implicitWidth + Style.spacing.lg * 2
               height: Style.space(28)
               radius: height / 4
-              color: chipMouse.containsMouse ? Util.alpha(Color.urgent, 0.25) : Util.alpha(root.accent, 0.22)
+              color: chipMouse.containsMouse ? Util.alpha(Commons.Color.urgent, 0.25) : Util.alpha(root.accent, 0.22)
               border.width: 1
               border.color: Util.alpha(root.accent, 0.6)
               Text {
@@ -498,7 +499,7 @@ RowLayout {
         id: recordButton
         text: root.recording ? "■  Stop" : "●  Record"
         bordered: true
-        background: root.recording ? Color.urgent : root.accent
+        background: root.recording ? Commons.Color.urgent : root.accent
         foreground: root.textOn(background)
         fontSize: Style.font.title
         horizontalPadding: Style.spacing.xl

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Lights tab: keys follow the theme border, your own colours painted key by
@@ -11,9 +12,9 @@ ColumnLayout {
 
   property var svc: null
   property string layoutPath: ""
-  property color foreground: Color.foreground
-  property color accent: Color.accent
-  property color muted: Color.muted
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
+  property color muted: Commons.Color.muted
   property string fontFamily: Style.font.family
 
   spacing: Style.spacing.xl

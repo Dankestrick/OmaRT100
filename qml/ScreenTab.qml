@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Screen tab: what the keyboard screen shows now, a drop zone, a link box,
@@ -10,9 +11,9 @@ RowLayout {
 
   property var svc: null
   property bool opened: false
-  property color foreground: Color.foreground
-  property color accent: Color.accent
-  property color muted: Color.muted
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
+  property color muted: Commons.Color.muted
   property string fontFamily: Style.font.family
   property int pad: Style.spacing.panelPadding
 

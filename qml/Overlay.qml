@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // The OmaRT100 window: a normal app window, floated and centered by Hyprland
@@ -24,11 +25,11 @@ Item {
     ? shell.serviceFor((manifest && manifest.id) || "io.github.dankestrick.omart100") : null
   readonly property var status: svc ? svc.status : ({})
 
-  property color background: Color.menu.background
-  property color foreground: Color.menu.text
-  property color border: Color.menu.border
-  property color accent: Color.accent
-  property color muted: Color.muted
+  property color background: Commons.Color.menu.background
+  property color foreground: Commons.Color.menu.text
+  property color border: Commons.Color.menu.border
+  property color accent: Commons.Color.accent
+  property color muted: Commons.Color.muted
   property string fontFamily: Style.font.family
   readonly property int pad: Style.spacing.panelPadding
 
@@ -218,7 +219,7 @@ Item {
             Layout.fillWidth: true
             text: root.svc ? root.svc.notice : ""
             visible: text !== ""
-            color: root.svc && root.svc.noticeIsError ? Color.urgent : root.foreground
+            color: root.svc && root.svc.noticeIsError ? Commons.Color.urgent : root.foreground
             font.family: root.fontFamily
             font.pixelSize: Style.font.body
             wrapMode: Text.Wrap

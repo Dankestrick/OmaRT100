@@ -1,6 +1,6 @@
 import QtQuick
 import qs.Commons
-
+import qs.Commons as Commons
 // The RT100 drawn key by key from helpers/rt100-layout.json. Each key shows
 // the colour `colorFor(led, x)` returns. With `paintable`, clicking or
 // dragging across keys calls `painted(led)` once per key touched, and
@@ -15,7 +15,7 @@ Item {
   property bool paintable: false
   property var keyUsable: null          // function(key) -> bool; default: has a light
   property var keyColor: null           // function(key) -> colour; overrides colorFor
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
 
   signal painted(int led)
